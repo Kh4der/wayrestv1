@@ -19,6 +19,7 @@ const Icons = {
   Settings: () => <span className="text-lg">⚙️</span>,
   Logout: () => <span className="text-lg">🚪</span>,
   Back: () => <span className="text-lg">←</span>,
+  Wallet: () => <span className="text-lg">💰</span>,
 };
 
 // Mock data
@@ -52,6 +53,25 @@ const mockInquiries = [
 const mockFavourites = {
   chargers: [mockChargers[0], mockChargers[1]],
   spaces: [mockSpaces[0]],
+};
+
+// Mock earnings data
+const mockEarnings = {
+  totalEarnings: '₹12,450',
+  thisMonth: '₹3,200',
+  pendingPayout: '₹1,850',
+  chargerIncome: [
+    { id: 1, stationName: 'Home Charger - HSR Layout', date: '2024-01-09', sessions: 3, amount: '₹540', status: 'Credited' },
+    { id: 2, stationName: 'Home Charger - HSR Layout', date: '2024-01-07', sessions: 5, amount: '₹890', status: 'Credited' },
+    { id: 3, stationName: 'Home Charger - HSR Layout', date: '2024-01-10', sessions: 2, amount: '₹320', status: 'Pending' },
+  ],
+  spaceIncome: [
+    { id: 1, spaceName: 'Parking Lot - Koramangala', tenant: 'Tata Power', month: 'January 2024', amount: '₹25,000', status: 'Received' },
+    { id: 2, spaceName: 'Parking Lot - Koramangala', tenant: 'Tata Power', month: 'December 2023', amount: '₹25,000', status: 'Received' },
+  ],
+  spaceExpenses: [
+    { id: 1, spaceName: 'Commercial Plot - MG Road', owner: 'ABC Properties', month: 'January 2024', amount: '₹30,000', status: 'Paid' },
+  ],
 };
 
 export default function WayRestPortal() {
@@ -121,6 +141,7 @@ export default function WayRestPortal() {
     { id: 'bookings', label: 'My Bookings', icon: <Icons.Booking />, description: 'View your charging history' },
     { id: 'inquiries', label: 'My Inquiries', icon: <Icons.Inquiry />, description: 'Space inquiries you sent' },
     { id: 'favourites', label: 'My Favourites', icon: <Icons.Heart />, description: 'Saved chargers & spaces' },
+    { id: 'earnings', label: 'My Earnings', icon: <Icons.Wallet />, description: 'Income & payouts' },
     { id: 'divider', type: 'divider' },
     { id: 'settings', label: 'Settings', icon: <Icons.Settings /> },
     { id: 'logout', label: 'Logout', icon: <Icons.Logout />, danger: true },
@@ -205,8 +226,8 @@ export default function WayRestPortal() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-6 py-4 font-medium transition border-b-2 ${activeTab === tab.id
-                      ? 'border-green-600 text-green-600'
-                      : 'border-transparent text-gray-600 hover:text-gray-900'
+                    ? 'border-green-600 text-green-600'
+                    : 'border-transparent text-gray-600 hover:text-gray-900'
                     }`}
                 >
                   {tab.icon} {tab.label}
@@ -297,6 +318,95 @@ export default function WayRestPortal() {
               <p className="text-5xl mb-4">⚙️</p>
               <h3 className="text-xl font-semibold text-gray-800 mb-2">Settings Coming Soon</h3>
               <p className="text-gray-500">Account preferences and notifications will be available here.</p>
+            </div>
+          </ProfileViewWrapper>
+        )}
+
+        {profileView === 'earnings' && (
+          <ProfileViewWrapper title="My Earnings" onBack={handleBackFromProfile}>
+            {/* Summary Cards */}
+            <div className="grid grid-cols-3 gap-4 mb-6">
+              <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 text-white">
+                <p className="text-sm opacity-80">Total Earnings</p>
+                <p className="text-2xl font-bold mt-1">{mockEarnings.totalEarnings}</p>
+              </div>
+              <div className="bg-white rounded-xl p-4 border border-gray-100">
+                <p className="text-sm text-gray-500">This Month</p>
+                <p className="text-2xl font-bold text-gray-800 mt-1">{mockEarnings.thisMonth}</p>
+              </div>
+              <div className="bg-white rounded-xl p-4 border border-gray-100">
+                <p className="text-sm text-gray-500">Pending Payout</p>
+                <p className="text-2xl font-bold text-orange-500 mt-1">{mockEarnings.pendingPayout}</p>
+              </div>
+            </div>
+
+            {/* Charger Income */}
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                ⚡ Charging Station Income
+              </h3>
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                {mockEarnings.chargerIncome.map((item, idx) => (
+                  <div key={item.id} className={`p-4 flex items-center justify-between ${idx !== 0 ? 'border-t border-gray-100' : ''}`}>
+                    <div>
+                      <p className="font-medium text-gray-800">{item.stationName}</p>
+                      <p className="text-sm text-gray-500">{item.date} • {item.sessions} sessions</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-semibold text-green-600">+{item.amount}</p>
+                      <span className={`text-xs px-2 py-0.5 rounded-full ${item.status === 'Credited' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
+                        {item.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Space Rental Income */}
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                🏗️ Space Rental Income
+              </h3>
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                {mockEarnings.spaceIncome.map((item, idx) => (
+                  <div key={item.id} className={`p-4 flex items-center justify-between ${idx !== 0 ? 'border-t border-gray-100' : ''}`}>
+                    <div>
+                      <p className="font-medium text-gray-800">{item.spaceName}</p>
+                      <p className="text-sm text-gray-500">Tenant: {item.tenant} • {item.month}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-semibold text-green-600">+{item.amount}</p>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">
+                        {item.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Space Rental Expenses */}
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                📤 Space Rental Expenses
+              </h3>
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+                {mockEarnings.spaceExpenses.map((item, idx) => (
+                  <div key={item.id} className={`p-4 flex items-center justify-between ${idx !== 0 ? 'border-t border-gray-100' : ''}`}>
+                    <div>
+                      <p className="font-medium text-gray-800">{item.spaceName}</p>
+                      <p className="text-sm text-gray-500">Owner: {item.owner} • {item.month}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-semibold text-red-500">-{item.amount}</p>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                        {item.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </ProfileViewWrapper>
         )}
@@ -592,8 +702,8 @@ function BookingCard({ booking }) {
         </div>
         <div className="text-right">
           <span className={`text-sm px-2 py-1 rounded-full ${isUpcoming
-              ? 'bg-green-100 text-green-700'
-              : 'bg-gray-100 text-gray-600'
+            ? 'bg-green-100 text-green-700'
+            : 'bg-gray-100 text-gray-600'
             }`}>
             {booking.status}
           </span>
@@ -629,8 +739,8 @@ function InquiryCard({ inquiry }) {
           </div>
         </div>
         <span className={`text-sm px-2 py-1 rounded-full ${isPending
-            ? 'bg-yellow-100 text-yellow-700'
-            : 'bg-green-100 text-green-700'
+          ? 'bg-yellow-100 text-yellow-700'
+          : 'bg-green-100 text-green-700'
           }`}>
           {inquiry.status}
         </span>
@@ -656,8 +766,8 @@ function FilterPill({ label, active }) {
   return (
     <button
       className={`px-4 py-2 rounded-full text-sm font-medium transition ${active
-          ? 'bg-green-600 text-white'
-          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+        ? 'bg-green-600 text-white'
+        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
         }`}
     >
       {label}
@@ -677,8 +787,8 @@ function ChargerCard({ charger }) {
           <div className="flex items-center gap-2">
             <h3 className="font-semibold text-gray-800">{charger.name}</h3>
             <span className={`text-xs px-2 py-0.5 rounded-full ${charger.available
-                ? 'bg-green-100 text-green-700'
-                : 'bg-red-100 text-red-700'
+              ? 'bg-green-100 text-green-700'
+              : 'bg-red-100 text-red-700'
               }`}>
               {charger.available ? 'Available' : 'Busy'}
             </span>
