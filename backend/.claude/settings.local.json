@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker info:*)",
+      "Bash(./mvnw.cmd spring-boot:run:*)",
+      "Bash(npm run dev:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker restart:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(tasklist:*)",
+      "Bash(cmd //c \"tasklist /FI \"\"PID eq 32552\"\"\")",
+      "Bash(cmd //c \"tasklist /FI \"\"PID eq 8488\"\"\")",
+      "Bash(curl:*)",
+      "Bash(npm install:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIxZUxNbkZvZksxMVZnVS16VFRrSUYzVGM3N2h6QkZZWjdZbkZCS2hOR1kwIn0.eyJleHAiOjE3NjgyNjA0NDgsImlhdCI6MTc2ODI2MDM4OCwianRpIjoiYWVmNjc1MDUtMzllNy00ODFiLWEwN2MtMTM0MjFlOTY1YjUwIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MTgxL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJhMWVlYzJlNS04Yjc1LTQ3MmUtYTQ4Ni1jMGI3Yzg2NWE5ZDkiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJhZG1pbi1jbGkiLCJzZXNzaW9uX3N0YXRlIjoiMmU0OGNkYmQtOWRhOC00YTg5LWFhZjQtNzMyYmY4Mzc3NjQxIiwiYWNyIjoiMSIsInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6IjJlNDhjZGJkLTlkYTgtNGE4OS1hYWY0LTczMmJmODM3NzY0MSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4ifQ.XXiMo4BsyK5lcItQuYfeI6xH9RrNdmWbfVcVob5crFJmstnkLtbTDrw9yyf-nN--PsXEBniL0DtJwned9fXvW5WMLQ40kWJAtP5lbs4dyj_QV8_Xq5ARqIdo-VA4DJB4MxgOerF8u6jt6uzomfjtSgx3NsVWSxWicvgJgqTCcZGC-Xo4NDvX2VPvoCVSj5Wk9jVBfR_LfhXPk38Q4tieYlMPzsUUL-AfE4z4ZL03fngeQJ51Yyj3QcC48qhhNX25PtbjVwjpJN_pSUS790v63sEimZQP4Y_jRTMvmEAzX-CrSChywD5SYq5dgVlxUgH5eXJ07LCGu6RkOfn7A_z3Jg\")",
+      "Bash(python3:*)",
+      "Bash(powershell -Command \"$input | Select-Object -Last 200\")",
+      "Bash(timeout:*)",
+      "Bash(powershell -Command \"Get-Content ''C:\\\\Users\\\\orcaf\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-orcaf-Downloads-wayrest-app-wayrest-backend\\\\tasks\\\\b99120d.output'' | Select-Object -Last 30\")",
+      "Bash(powershell -Command:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd.exe //c \"taskkill /PID 35052 /F\")",
+      "Bash(docker-compose down:*)",
+      "Bash(cmd.exe //c \"taskkill /PID 33324 /F & taskkill /PID 35280 /F & taskkill /PID 32552 /F & taskkill /PID 28944 /F\")",
+      "Bash(cmd.exe //c \"tasklist /FI \"\"PID eq 32552\"\" & tasklist /FI \"\"PID eq 28944\"\"\")"
+    ]
+  }
+}

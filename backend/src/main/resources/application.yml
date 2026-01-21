@@ -1,0 +1,95 @@
+spring:
+  application:
+    name: wayrest
+  profiles:
+    active: dev
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/wayrest
+    username: wayrest
+    password: wayrest
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    out-of-order: true
+
+  # Security - Keycloak OAuth2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8181/realms/wayrest
+
+  # Mail Properties (Mailtrap for testing)
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: ${MAILTRAP_USERNAME:ce2fa73ec829bd}
+    password: ${MAILTRAP_PASSWORD:3e5ff53d252b99}
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8081
+
+# Stripe Configuration
+stripe:
+  api:
+    key: ${STRIPE_API_KEY:sk_test_your_test_key}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET:whsec_your_webhook_secret}
+
+# WayRest Custom Configuration
+wayrest:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:5174,http://localhost:3000
+  booking:
+    cancellation-hours: 24
+    max-advance-days: 30
+
+# SpringDoc OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+# Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:tc:postgresql:16-alpine:///wayrest
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8181/realms/wayrest
